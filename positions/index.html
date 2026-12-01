@@ -5,18 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="robots" content="noindex, nofollow">
     <title>Wheel Strategy — Options Positions</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-color: #090a0f;
-            --surface-color: rgba(22, 27, 34, 0.75);
-            --border-color: rgba(255, 255, 255, 0.08);
-            --accent-green: #00e676;
-            --accent-red: #ff5252;
-            --accent-blue: #2979ff;
-            --accent-gold: #ffbf69;
-            --text-main: #f0f2f5;
-            --text-muted: #8b92a5;
+            --bg-color: #0B0D11;
+            color-scheme: dark;
+            --surface-color: #14171D;
+            --surface-subtle: #1B1F26;
+            --surface-sage: #242A33;
+            --border-color: rgba(255, 255, 255, 0.07);
+            --border-strong: rgba(255, 255, 255, 0.14);
+            --accent-green: #34D399;
+            --accent-mint: #8B93FF;
+            --accent-deep: #8B93FF;
+            --accent-red: #F87171;
+            --accent-blue: #8B93FF;
+            --accent-gold: #8B93FF;
+            --text-main: #E6E8EC;
+            --text-secondary: #B3B9C3;
+            --text-muted: #7F8792;
         }
         *, *::before, *::after { box-sizing: border-box; }
         html, body {
@@ -26,15 +35,16 @@
             -webkit-text-size-adjust: 100%;
         }
         body {
-            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--bg-color);
             background-image: 
-                radial-gradient(circle at 10% 20%, rgba(41, 121, 255, 0.08) 0%, transparent 40%),
-                radial-gradient(circle at 90% 80%, rgba(0, 230, 118, 0.06) 0%, transparent 40%);
+                radial-gradient(circle at 10% 15%, rgba(139, 147, 255, 0.09) 0%, transparent 45%),
+                radial-gradient(circle at 90% 85%, rgba(45, 212, 191, 0.05) 0%, transparent 45%);
             color: var(--text-main);
             margin: 0;
             padding: 25px 20px;
             min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
         }
         .container {
             width: 100%;
@@ -60,7 +70,8 @@
             margin: 0;
             font-size: 1.85rem;
             font-weight: 800;
-            letter-spacing: -0.5px;
+            letter-spacing: -0.025em;
+            color: var(--text-main);
             display: flex;
             align-items: center;
             gap: 10px;
@@ -73,21 +84,23 @@
         .last-updated-badge {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            padding: 6px 12px;
+            gap: 7px;
+            padding: 6px 13px;
             border-radius: 20px;
-            background: rgba(255,255,255,0.05);
+            background: var(--surface-color);
             border: 1px solid var(--border-color);
-            color: var(--text-muted);
-            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
             font-weight: 500;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
         }
         .status-dot {
             width: 8px;
             height: 8px;
             border-radius: 50%;
-            background: var(--accent-green);
-            box-shadow: 0 0 8px var(--accent-green);
+            background: var(--accent-mint);
+            box-shadow: 0 0 0 3px rgba(139, 147, 255, 0.3);
         }
         .cards {
             display: grid;
@@ -100,23 +113,30 @@
             border: 1px solid var(--border-color);
             border-radius: 14px;
             padding: 18px 20px;
-            backdrop-filter: blur(16px);
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(139, 147, 255, 0.3);
         }
         .card-label {
             color: var(--text-muted);
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.6px;
             margin-bottom: 6px;
         }
         .card-val {
             font-size: 1.6rem;
             font-weight: 800;
-            color: #fff;
+            color: var(--text-main);
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -0.02em;
         }
         .card-val.green { color: var(--accent-green); }
-        .card-val.blue { color: #64b5f6; }
+        .card-val.blue { color: var(--accent-deep); }
         .card-val.negative { color: var(--accent-red); }
         .table-container {
             background: var(--surface-color);
@@ -124,7 +144,7 @@
             border-radius: 16px;
             padding: 24px;
             margin-bottom: 30px;
-            backdrop-filter: blur(16px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
             overflow-x: hidden;
         }
         .table-header-wrap {
@@ -138,17 +158,19 @@
         h2 {
             margin: 0;
             font-size: 1.25rem;
-            color: #fff;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
             display: flex;
             align-items: center;
             gap: 8px;
         }
         .filter-group {
             display: flex;
-            gap: 6px;
-            background: rgba(0, 0, 0, 0.3);
+            gap: 5px;
+            background: var(--surface-subtle);
             padding: 4px;
-            border-radius: 8px;
+            border-radius: 10px;
             border: 1px solid var(--border-color);
         }
         .filter-btn {
@@ -156,21 +178,25 @@
             border: none;
             color: var(--text-muted);
             padding: 5px 14px;
-            border-radius: 6px;
+            border-radius: 7px;
             font-size: 0.82rem;
             font-weight: 600;
             font-family: inherit;
             cursor: pointer;
             transition: all 0.2s ease;
         }
+        .filter-btn:hover {
+            color: var(--text-main);
+        }
         .filter-btn.active {
-            background: rgba(255, 255, 255, 0.12);
-            color: #fff;
+            background: var(--accent-deep);
+            color: #0B0D11;
         }
         table {
             width: 100%;
             border-collapse: collapse;
             font-size: 0.9rem;
+            font-variant-numeric: tabular-nums;
         }
         th {
             text-align: left;
@@ -181,44 +207,48 @@
             letter-spacing: 0.5px;
             padding: 10px 8px;
             border-bottom: 1px solid var(--border-color);
+            background: var(--surface-subtle);
             white-space: normal;
             line-height: 1.25;
         }
         td {
             padding: 11px 8px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            color: var(--text-secondary);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
             white-space: nowrap;
         }
         tr:hover td {
-            background: rgba(255, 255, 255, 0.02);
+            background: rgba(255, 255, 255, 0.03);
         }
         .badge {
             display: inline-block;
             padding: 3px 8px;
             border-radius: 6px;
+            font-family: 'JetBrains Mono', monospace;
             font-size: 0.7rem;
-            font-weight: 800;
+            font-weight: 700;
             letter-spacing: 0.3px;
         }
         .badge-csp {
-            background: rgba(41, 121, 255, 0.15);
-            color: #64b5f6;
-            border: 1px solid rgba(41, 121, 255, 0.3);
+            background: var(--surface-sage);
+            color: var(--text-main);
+            border: 1px solid rgba(139, 147, 255, 0.24);
         }
         .badge-cc {
-            background: rgba(255, 191, 105, 0.15);
-            color: #ffbf69;
-            border: 1px solid rgba(255, 191, 105, 0.3);
+            background: var(--accent-deep);
+            color: #0B0D11;
+            border: 1px solid var(--accent-deep);
         }
         .positive { color: var(--accent-green); }
         .negative { color: var(--accent-red); }
         .text-right { text-align: right; }
         .footer-total td {
             font-weight: 800;
-            border-top: 2px solid var(--border-color);
+            border-top: 2px solid var(--border-strong);
             border-bottom: none;
             padding-top: 14px;
-            color: #fff;
+            color: var(--text-main);
+            background: var(--surface-subtle);
         }
         footer {
             text-align: center;
@@ -226,7 +256,7 @@
             font-size: 0.8rem;
             margin-top: 40px;
             padding-top: 20px;
-            border-top: 1px solid rgba(255,255,255,0.05);
+            border-top: 1px solid var(--border-color);
         }
         @media (max-width: 1100px) {
             .table-container { padding: 18px 14px; }
@@ -258,7 +288,7 @@
                 margin-bottom: 10px;
                 border: 1px solid var(--border-color);
                 border-radius: 12px;
-                background: rgba(255, 255, 255, 0.02);
+                background: var(--surface-color);
             }
             .resp-table td {
                 display: block;
@@ -287,7 +317,7 @@
             .resp-table td.cell-hero { order: -1; text-align: right !important; font-size: 1rem !important; }
             .resp-table td.cell-wide { grid-column: span 2; }
             .resp-table tr:hover td { background: none; }
-            .resp-table tfoot tr { border-color: rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.05); }
+            .resp-table tfoot tr { border-color: var(--border-strong); background: var(--surface-subtle); }
             .resp-table tfoot td { padding: 0 !important; }
         }
     </style>
@@ -297,14 +327,14 @@
         <header>
             <div class="header-title">
                 <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-                    <h1>📋 Wheel Strategy — Options Positions</h1>
-                    <span style="background: rgba(0, 230, 118, 0.12); color: var(--accent-green); border: 1px solid rgba(0, 230, 118, 0.3); padding: 4px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.3px;">🗓️ December 2026</span>
+                    <h1>Wheel Strategy — Options Positions</h1>
+                    <span style="background: var(--surface-sage); color: var(--text-main); border: 1px solid rgba(139, 147, 255, 0.25); padding: 4px 14px; border-radius: 20px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.2px;">December 2026</span>
                 </div>
                 <div class="subtitle">Live snapshot of active & closed monthly options contracts (cash-secured puts & covered calls)</div>
             </div>
             <div class="last-updated-badge">
                 <span class="status-dot"></span>
-                <span>Updated: Dec 01, 2026 00:11 PST</span>
+                <span>Updated: Dec 01, 2026 14:24 PST</span>
             </div>
         </header>
 
@@ -314,7 +344,7 @@
 
         <div class="table-container">
             <div class="table-header-wrap">
-                <h2>⚡ Open Option Positions</h2>
+                <h2>Open Option Positions</h2>
                 <div class="filter-group">
                     <button class="filter-btn open-filter-btn active" onclick="setOpenFilter('ALL')">All</button>
                     <button class="filter-btn open-filter-btn" onclick="setOpenFilter('CSP')">CSPs</button>
@@ -346,7 +376,7 @@
 
         <div class="table-container">
             <div class="table-header-wrap">
-                <h2>✅ Closed Option Positions (December)</h2>
+                <h2>Closed Option Positions (December)</h2>
                 <div class="filter-group">
                     <button class="filter-btn closed-filter-btn active" onclick="setClosedFilter('ALL')">All</button>
                     <button class="filter-btn closed-filter-btn" onclick="setClosedFilter('CSP')">CSPs</button>
@@ -380,7 +410,7 @@
     </div>
 
     <script>
-        const openPositions = [{"ticker": "NVDA", "strategy": "CC", "strike": "$160", "strike_val": 160.0, "expiration": "Dec 31, 2026", "dte": 30, "qty": 1, "cap_req": 16000.0, "premium": 725.0, "open_date": "Nov 30, 2026", "account_id": "b413eac4-629e-4221-8567-130a79921c8a", "account": "Taxable", "current_price": 151.55, "credit_per_share": 7.25, "target_ask": 1.45, "opt_bid": 6.95, "opt_ask": 7.1, "est_profit_pct": 2.1, "can_close_target": false}, {"ticker": "CRM", "strategy": "CSP", "strike": "$185", "strike_val": 185.0, "expiration": "Dec 04, 2026", "dte": 3, "qty": 1, "cap_req": 18500.0, "premium": 511.0, "open_date": "Nov 30, 2026", "account_id": "2c7dbd9b-357f-4c4e-a1e1-e1d97900f492", "account": "Trad IRA", "current_price": 193.31, "credit_per_share": 5.11, "target_ask": 1.02, "opt_bid": 5.7, "opt_ask": 6.25, "est_profit_pct": -22.3, "can_close_target": false}, {"ticker": "QCOM", "strategy": "CSP", "strike": "$160", "strike_val": 160.0, "expiration": "Dec 31, 2026", "dte": 30, "qty": 1, "cap_req": 16000.0, "premium": 465.0, "open_date": "Nov 30, 2026", "account_id": "2c7dbd9b-357f-4c4e-a1e1-e1d97900f492", "account": "Trad IRA", "current_price": 170.69, "credit_per_share": 4.65, "target_ask": 0.93, "opt_bid": 4.35, "opt_ask": 6.75, "est_profit_pct": -45.2, "can_close_target": false}, {"ticker": "WYNN", "strategy": "CC", "strike": "$90", "strike_val": 90.0, "expiration": "Dec 24, 2026", "dte": 23, "qty": 1, "cap_req": 9000.0, "premium": 296.34, "open_date": "Nov 27, 2026", "account_id": "b413eac4-629e-4221-8567-130a79921c8a", "account": "Taxable", "current_price": 87.25, "credit_per_share": 2.9634, "target_ask": 0.59, "opt_bid": 1.43, "opt_ask": 2.97, "est_profit_pct": -0.2, "can_close_target": false}, {"ticker": "PYPL", "strategy": "CSP", "strike": "$55", "strike_val": 55.0, "expiration": "Dec 31, 2026", "dte": 30, "qty": 4, "cap_req": 22000.0, "premium": 264.0, "open_date": "Nov 30, 2026", "account_id": "2c7dbd9b-357f-4c4e-a1e1-e1d97900f492", "account": "Trad IRA", "current_price": 59.11, "credit_per_share": 0.66, "target_ask": 0.13, "opt_bid": 0.46, "opt_ask": 0.8, "est_profit_pct": -21.2, "can_close_target": false}, {"ticker": "LVS", "strategy": "CSP", "strike": "$40", "strike_val": 40.0, "expiration": "Dec 31, 2026", "dte": 30, "qty": 1, "cap_req": 4000.0, "premium": 241.0, "open_date": "Nov 30, 2026", "account_id": "2c7dbd9b-357f-4c4e-a1e1-e1d97900f492", "account": "Trad IRA", "current_price": 38.75, "credit_per_share": 2.41, "target_ask": 0.48, "opt_bid": 1.74, "opt_ask": 2.48, "est_profit_pct": -2.9, "can_close_target": false}, {"ticker": "FISV", "strategy": "CSP", "strike": "$54", "strike_val": 54.0, "expiration": "Dec 24, 2026", "dte": 23, "qty": 2, "cap_req": 10800.0, "premium": 232.67, "open_date": "Nov 19, 2026", "account_id": "b413eac4-629e-4221-8567-130a79921c8a", "account": "Taxable", "current_price": 58.56, "credit_per_share": 1.1633, "target_ask": 0.23, "opt_bid": 0.3, "opt_ask": 0.9, "est_profit_pct": 22.6, "can_close_target": false}, {"ticker": "RIVN", "strategy": "CC", "strike": "$13.5", "strike_val": 13.5, "expiration": "Dec 31, 2026", "dte": 30, "qty": 5, "cap_req": 6750.0, "premium": 230.0, "open_date": "Nov 30, 2026", "account_id": "787a86b7-ba40-49a7-8e9a-00c83c130b0b", "account": "Roth IRA", "current_price": 12.23, "credit_per_share": 0.46, "target_ask": 0.09, "opt_bid": 0.19, "opt_ask": 0.5, "est_profit_pct": -8.7, "can_close_target": false}];
+        const openPositions = [{"ticker": "NVDA", "strategy": "CC", "strike": "$160", "strike_val": 160.0, "expiration": "Dec 31, 2026", "dte": 30, "qty": 1, "cap_req": 16000.0, "premium": 724.32, "open_date": "Nov 30, 2026", "account_id": "b413eac4-629e-4221-8567-130a79921c8a", "account": "Taxable", "current_price": 156.75, "credit_per_share": 7.2432, "target_ask": 1.45, "opt_bid": 7.9, "opt_ask": 8.3, "est_profit_pct": -14.6, "can_close_target": false}, {"ticker": "CRM", "strategy": "CSP", "strike": "$185", "strike_val": 185.0, "expiration": "Dec 04, 2026", "dte": 3, "qty": 1, "cap_req": 18500.0, "premium": 510.32, "open_date": "Nov 30, 2026", "account_id": "2c7dbd9b-357f-4c4e-a1e1-e1d97900f492", "account": "Trad IRA", "current_price": 194.53, "credit_per_share": 5.1032, "target_ask": 1.02, "opt_bid": 5.5, "opt_ask": 5.7, "est_profit_pct": -11.7, "can_close_target": false}, {"ticker": "QCOM", "strategy": "CSP", "strike": "$160", "strike_val": 160.0, "expiration": "Dec 31, 2026", "dte": 30, "qty": 1, "cap_req": 16000.0, "premium": 464.34, "open_date": "Nov 30, 2026", "account_id": "2c7dbd9b-357f-4c4e-a1e1-e1d97900f492", "account": "Trad IRA", "current_price": 170.62, "credit_per_share": 4.6434, "target_ask": 0.93, "opt_bid": 4.9, "opt_ask": 6.1, "est_profit_pct": -31.4, "can_close_target": false}, {"ticker": "WYNN", "strategy": "CC", "strike": "$90", "strike_val": 90.0, "expiration": "Dec 24, 2026", "dte": 23, "qty": 1, "cap_req": 9000.0, "premium": 296.34, "open_date": "Nov 27, 2026", "account_id": "b413eac4-629e-4221-8567-130a79921c8a", "account": "Taxable", "current_price": 83.81, "credit_per_share": 2.9634, "target_ask": 0.59, "opt_bid": 0.81, "opt_ask": 2.03, "est_profit_pct": 31.5, "can_close_target": false}, {"ticker": "PYPL", "strategy": "CSP", "strike": "$55", "strike_val": 55.0, "expiration": "Dec 31, 2026", "dte": 30, "qty": 4, "cap_req": 22000.0, "premium": 261.35, "open_date": "Nov 30, 2026", "account_id": "2c7dbd9b-357f-4c4e-a1e1-e1d97900f492", "account": "Trad IRA", "current_price": 59.67, "credit_per_share": 0.6534, "target_ask": 0.13, "opt_bid": 0.36, "opt_ask": 0.52, "est_profit_pct": 20.4, "can_close_target": false}, {"ticker": "LVS", "strategy": "CSP", "strike": "$40", "strike_val": 40.0, "expiration": "Dec 31, 2026", "dte": 30, "qty": 1, "cap_req": 4000.0, "premium": 240.34, "open_date": "Nov 30, 2026", "account_id": "2c7dbd9b-357f-4c4e-a1e1-e1d97900f492", "account": "Trad IRA", "current_price": 37.86, "credit_per_share": 2.4034, "target_ask": 0.48, "opt_bid": 2.3, "opt_ask": 2.9, "est_profit_pct": -20.7, "can_close_target": false}, {"ticker": "FISV", "strategy": "CSP", "strike": "$54", "strike_val": 54.0, "expiration": "Dec 24, 2026", "dte": 23, "qty": 2, "cap_req": 10800.0, "premium": 232.67, "open_date": "Nov 19, 2026", "account_id": "b413eac4-629e-4221-8567-130a79921c8a", "account": "Taxable", "current_price": 57.56, "credit_per_share": 1.1633, "target_ask": 0.23, "opt_bid": 0.7, "opt_ask": 0.9, "est_profit_pct": 22.6, "can_close_target": false}, {"ticker": "RIVN", "strategy": "CC", "strike": "$13.5", "strike_val": 13.5, "expiration": "Dec 31, 2026", "dte": 30, "qty": 5, "cap_req": 6750.0, "premium": 226.68, "open_date": "Nov 30, 2026", "account_id": "787a86b7-ba40-49a7-8e9a-00c83c130b0b", "account": "Roth IRA", "current_price": 12.455, "credit_per_share": 0.4534, "target_ask": 0.09, "opt_bid": 0.43, "opt_ask": 0.48, "est_profit_pct": -5.9, "can_close_target": false}];
         const closedPositions = [];
 
         function formatCurrency(val) {
@@ -456,9 +486,9 @@
             const ask = '$' + Number(p.opt_ask).toFixed(2);
             const pct = (p.est_profit_pct !== null && p.est_profit_pct !== undefined) ? `${p.est_profit_pct.toFixed(0)}%` : '-';
             if (p.can_close_target) {
-                return `<span class="badge" style="background: rgba(0,230,118,0.15); color: var(--accent-green); font-size: 0.7rem; font-weight: 800;">✓ CLOSE (${pct})</span><div style="font-size: 0.7rem; color: var(--text-muted); margin-top: 3px;">Ask ${ask} ≤ ${tgt}</div>`;
+                return `<span class="badge" style="background: var(--surface-sage); color: var(--accent-green); border: 1px solid rgba(139, 147, 255, 0.25); font-size: 0.7rem; font-weight: 800;">✓ CLOSE (${pct})</span><div style="font-size: 0.7rem; color: var(--text-muted); margin-top: 3px;">Ask ${ask} ≤ ${tgt}</div>`;
             }
-            return `<div style="font-size: 0.8rem; font-weight: 700; color: #fff;">${pct}</div><div style="font-size: 0.7rem; color: var(--text-muted);">Ask ${ask} / Tgt ${tgt}</div>`;
+            return `<div style="font-size: 0.8rem; font-weight: 700; color: var(--text-main);">${pct}</div><div style="font-size: 0.7rem; color: var(--text-muted);">Ask ${ask} / Tgt ${tgt}</div>`;
         }
 
         function renderPositions() {
@@ -505,11 +535,11 @@
                 return `
                     <tr>
                         <td class="cell-strat"><span class="badge ${p.strategy === 'CSP' ? 'badge-csp' : 'badge-cc'}">${p.strategy}</span></td>
-                        <td class="cell-ticker"><strong style="color: #fff; font-size: 1rem;">${p.ticker}</strong></td>
+                        <td class="cell-ticker"><strong style="color: var(--text-main); font-size: 1rem;">${p.ticker}</strong></td>
                         <td data-label="Price" class="text-right" style="font-weight: 700; color: ${priceColor};">${p.current_price > 0 ? formatPrice(p.current_price) : '-'}</td>
-                        <td data-label="Strike" style="font-weight: 700; color: #fff;">${p.strike}</td>
+                        <td data-label="Strike" style="font-weight: 700; color: var(--text-main);">${p.strike}</td>
                         <td data-label="Expiration">${p.expiration}</td>
-                        <td data-label="DTE" style="font-weight: 600; color: var(--text-muted);">${dteDisplay}</td>
+                        <td data-label="DTE" style="font-weight: 600; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.82rem;">${dteDisplay}</td>
                         <td data-label="Qty" class="text-right" style="font-weight: 700;">${p.qty}</td>
                         <td data-label="Capital Req" class="text-right" style="color: var(--text-muted);">${formatCurrency(p.cap_req)}</td>
                         <td data-label="Premium" class="text-right positive cell-hero" style="font-weight: 700;">${formatCurrency(p.premium)}</td>
@@ -522,7 +552,7 @@
             const readyCount = filtered.filter(p => p.can_close_target).length;
             totalRow.innerHTML = `
                 <td colspan="7">Total (${filtered.length} Positions)</td>
-                <td data-label="Capital" class="text-right" style="color: #64b5f6;">${formatCurrency(subCap)}</td>
+                <td data-label="Capital" class="text-right" style="color: var(--text-main);">${formatCurrency(subCap)}</td>
                 <td data-label="Premium" class="text-right positive">${formatCurrency(subPrem)}</td>
                 <td data-label="Return" class="text-right positive">${subCap > 0 ? ((subPrem / subCap) * 100).toFixed(2) + '%' : '-'}</td>
                 <td data-label="80% Close" style="text-align: center; color: ${readyCount > 0 ? 'var(--accent-green)' : 'var(--text-muted)'};">${readyCount} ready</td>
@@ -558,14 +588,14 @@
 
                 return `
                     <tr>
-                        <td data-label="Closed" style="color: #fff; font-weight: 600;">${p.close_date}</td>
+                        <td data-label="Closed" style="color: var(--text-main); font-weight: 600;">${p.close_date}</td>
                         <td data-label="Opened" style="color: var(--text-muted);">${p.open_date}</td>
                         <td class="cell-strat"><span class="badge ${p.strategy === 'CSP' ? 'badge-csp' : 'badge-cc'}">${p.strategy}</span></td>
-                        <td class="cell-ticker"><strong style="color: #fff; font-size: 1rem;">${p.ticker}</strong></td>
-                        <td data-label="Strike" style="font-weight: 700; color: #fff;">${p.strike}</td>
+                        <td class="cell-ticker"><strong style="color: var(--text-main); font-size: 1rem;">${p.ticker}</strong></td>
+                        <td data-label="Strike" style="font-weight: 700; color: var(--text-main);">${p.strike}</td>
                         <td data-label="Expiration">${p.expiration}</td>
                         <td data-label="Qty" class="text-right" style="font-weight: 700;">${p.qty}</td>
-                        <td data-label="Status"><span style="background: rgba(255,255,255,0.06); padding: 3px 8px; border-radius: 6px; font-size: 0.78rem; color: var(--text-muted);">${p.close_reason}</span></td>
+                        <td data-label="Status"><span style="background: var(--surface-subtle); border: 1px solid var(--border-color); padding: 3px 8px; border-radius: 6px; font-size: 0.78rem; color: var(--text-secondary);">${p.close_reason}</span></td>
                         <td data-label="Net P&L" class="text-right ${pnlClass} cell-hero" style="font-weight: 700; font-size: 0.95rem;">${pnlStr}</td>
                     </tr>
                 `;
@@ -575,7 +605,7 @@
             const totPnlStr = (subPnl >= 0 ? '+' : '') + formatPrice(subPnl);
             totalRow.innerHTML = `
                 <td colspan="6">Total (${filtered.length} Closed Positions)</td>
-                <td data-label="Contracts" class="text-right" style="font-weight: 700; color: #fff;">${subQty}</td>
+                <td data-label="Contracts" class="text-right" style="font-weight: 700; color: var(--text-main);">${subQty}</td>
                 <td></td>
                 <td data-label="Net P&L" class="text-right ${totPnlClass}" style="font-size: 1.05rem; font-weight: 800;">${totPnlStr}</td>
             `;
