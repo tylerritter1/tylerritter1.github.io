@@ -328,13 +328,13 @@
             <div class="header-title">
                 <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
                     <h1>Wheel Strategy — Options Positions</h1>
-                    <span style="background: var(--surface-sage); color: var(--text-main); border: 1px solid rgba(139, 147, 255, 0.25); padding: 4px 14px; border-radius: 20px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.2px;">December 2026</span>
+                    <span style="background: var(--surface-sage); color: var(--text-main); border: 1px solid rgba(139, 147, 255, 0.25); padding: 4px 14px; border-radius: 20px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.2px;">January 2027</span>
                 </div>
                 <div class="subtitle">Live snapshot of active & closed monthly options contracts (cash-secured puts & covered calls)</div>
             </div>
             <div class="last-updated-badge">
                 <span class="status-dot"></span>
-                <span>Updated: Dec 31, 2026 18:00 PST</span>
+                <span>Updated: Jan 01, 2027 05:52 PST</span>
             </div>
         </header>
 
@@ -376,7 +376,7 @@
 
         <div class="table-container">
             <div class="table-header-wrap">
-                <h2>Closed Option Positions (December)</h2>
+                <h2>Closed Option Positions (January)</h2>
                 <div class="filter-group">
                     <button class="filter-btn closed-filter-btn active" onclick="setClosedFilter('ALL')">All</button>
                     <button class="filter-btn closed-filter-btn" onclick="setClosedFilter('CSP')">CSPs</button>
@@ -410,7 +410,7 @@
     </div>
 
     <script>
-        const openPositions = [{"ticker": "QCOM", "strategy": "CSP", "strike": "$160", "strike_val": 160.0, "expiration": "Dec 31, 2026", "dte": 0, "qty": 1, "cap_req": 16000.0, "premium": 464.34, "open_date": "Nov 30, 2026", "account_id": "2c7dbd9b-357f-4c4e-a1e1-e1d97900f492", "account": "Trad IRA", "current_price": 158.43, "credit_per_share": 4.6434, "target_ask": 0.93, "opt_bid": null, "opt_ask": null, "est_profit_pct": null, "can_close_target": false}, {"ticker": "PYPL", "strategy": "CSP", "strike": "$55", "strike_val": 55.0, "expiration": "Jan 29, 2027", "dte": 29, "qty": 4, "cap_req": 22000.0, "premium": 433.35, "open_date": "Dec 29, 2026", "account_id": "2c7dbd9b-357f-4c4e-a1e1-e1d97900f492", "account": "Trad IRA", "current_price": 54.47, "credit_per_share": 1.0834, "target_ask": 0.22, "opt_bid": 1.9, "opt_ask": 2.13, "est_profit_pct": -96.6, "can_close_target": false}];
+        const openPositions = [{"ticker": "NVDA", "strategy": "CSP", "strike": "$130", "strike_val": 130.0, "expiration": "Jan 29, 2027", "dte": 28, "qty": 1, "cap_req": 13000.0, "premium": 554.32, "open_date": "Dec 31, 2026", "account_id": "2c7dbd9b-357f-4c4e-a1e1-e1d97900f492", "account": "Trad IRA", "current_price": 135.0, "credit_per_share": 5.5432, "target_ask": 1.11, "opt_bid": 5.2, "opt_ask": 5.4, "est_profit_pct": 2.6, "can_close_target": false}, {"ticker": "PYPL", "strategy": "CSP", "strike": "$55", "strike_val": 55.0, "expiration": "Jan 29, 2027", "dte": 28, "qty": 4, "cap_req": 22000.0, "premium": 433.35, "open_date": "Dec 29, 2026", "account_id": "2c7dbd9b-357f-4c4e-a1e1-e1d97900f492", "account": "Trad IRA", "current_price": 54.47, "credit_per_share": 1.0834, "target_ask": 0.22, "opt_bid": 1.9, "opt_ask": 2.13, "est_profit_pct": -96.6, "can_close_target": false}];
         const closedPositions = [];
 
         function formatCurrency(val) {
